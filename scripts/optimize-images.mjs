@@ -22,6 +22,7 @@ const jobs = {
   'cronclock.jpg': { widths: [400, 800, 1200], quality: 75 },
   'whofunds.jpg': { widths: [400, 800, 1200], quality: 75 },
   'curlcard.jpg': { widths: [400, 800, 1200], quality: 75 },
+  'breached.jpg': { widths: [400, 800, 1200], quality: 75 },
 }
 
 await mkdir(outDir, { recursive: true })

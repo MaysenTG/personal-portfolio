@@ -7,27 +7,36 @@ interface Props {
   project: Project
   /** Use h2 on dedicated pages where the card is a top-level section item */
   headingLevel?: 'h2' | 'h3'
+  /** First starred image on /projects is the likely LCP candidate. */
+  priority?: boolean
 }
 
-const { project, headingLevel = 'h3' } = Astro.props
-const featuredClass = project.featured ? 'project--featured' : ''
-const primaryHref = project.live_url || project.github_repo
+const { project, headingLevel = 'h3', priority = false } = Astro.props
+const starredClass = project.starred ? 'project--starred' : ''
+const primaryHref = project.live_url || project.github_repo || ''
 const image = resolveProjectImage(project)
 const Heading = headingLevel
 const categorySlugs = project.categories.map(slugifyFilterValue).join(' ')
 const skillSlugs = project.skills.map(slugifyFilterValue).join(' ')
-const searchText = [project.title, project.description, ...project.skills, ...project.categories]
+const searchText = [
+  project.title,
+  project.description,
+  ...project.skills,
+  ...project.categories,
+  project.starred ? 'starred' : '',
+]
   .join(' ')
   .toLowerCase()
 ---
 
 <li
-  class={`project ${featuredClass}`}
+  class={`project ${starredClass}`}
   data-project-item
   data-categories={categorySlugs}
   data-skills={skillSlugs}
   data-search={searchText}
   data-has-live={project.live_url ? 'true' : 'false'}
+  data-starred={project.starred ? 'true' : 'false'}
 >
   <article class="project__card">
     <div
@@ -38,7 +47,7 @@ const searchText = [project.title, project.description, ...project.skills, ...pr
         name={image.image}
         widths={[...projectImageWidths]}
         sizes={
-          project.featured
+          project.starred
             ? '(min-width: 900px) 55vw, 100vw'
             : '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw'
         }
@@ -46,13 +55,27 @@ const searchText = [project.title, project.description, ...project.skills, ...pr
         height={image.imageHeight}
         alt={image.alt}
         class="project__img"
-        loading={project.featured ? 'eager' : 'lazy'}
+        loading={project.starred ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
       />
     </div>
     <div class="project__content">
       <div class="project__content-main">
+        {
+          project.starred && (
+            <p class="project__starred">Starred</p>
+          )
+        }
         <Heading class="project__title">
-          <a href={primaryHref} rel="noopener noreferrer" target="_blank">{project.title}</a>
+          {
+            primaryHref ? (
+              <a href={primaryHref} rel="noopener noreferrer" target="_blank">
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )
+          }
         </Heading>
         <ul class="project__skills-list">
           {project.skills.map((skill) => <li class="project__skill-tag">{skill}</li>)}

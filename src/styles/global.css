@@ -75,6 +75,20 @@ a {
   transition: color 0.15s ease;
 }
 
+a[href],
+button,
+summary,
+select,
+label[for],
+[role='button'] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
 a:hover {
   color: var(--color-link-hover);
 }
@@ -491,7 +505,7 @@ img {
   text-wrap: balance;
 }
 
-/* Skills — the night sky returns, type does the work */
+/* Skills: night sky background, type does the work */
 #skills {
   position: relative;
   isolation: isolate;
@@ -642,7 +656,7 @@ img {
 .project-filters__chip {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -860,6 +874,30 @@ img {
   text-wrap: pretty;
 }
 
+.project__starred {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-link);
+}
+
+.project-group {
+  margin-top: 2.25rem;
+}
+
+.project-group .project__list {
+  margin-top: 1rem;
+}
+
+.project-group__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.project-group[hidden] {
+  display: none;
+}
+
 .project__links {
   display: flex;
   flex-wrap: wrap;
@@ -894,31 +932,31 @@ img {
 }
 
 @media (min-width: 900px) {
-  .project--featured {
+  .project--starred {
     grid-column: 1 / -1;
   }
 
-  .project--featured .project__card {
+  .project--starred .project__card {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     min-height: 22rem;
   }
 
-  .project--featured .project__image-wrapper {
+  .project--starred .project__image-wrapper {
     aspect-ratio: auto;
     height: 100%;
     min-height: 18rem;
   }
 
-  .project--featured .project__content {
+  .project--starred .project__content {
     padding: 2rem;
   }
 
-  .project--featured .project__title {
+  .project--starred .project__title {
     font-size: 1.7rem;
   }
 
-  .project--featured .project__description {
+  .project--starred .project__description {
     font-size: 1.02rem;
   }
 }

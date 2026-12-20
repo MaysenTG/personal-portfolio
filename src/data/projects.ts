@@ -13,7 +13,8 @@ export type Project = {
   title: string
   description: string
   live_url: string
-  github_repo: string
+  /** Public source URL. Omit when the repo is private. */
+  github_repo?: string
   /** Basename under /assets/images/{name}-{width}.{avif,webp}. Omit to use the placeholder. */
   image?: string
   imageWidth?: number
@@ -22,10 +23,11 @@ export type Project = {
   imagePosition?: string
   alt?: string
   skills: readonly string[]
-  /** What kind of project this is — used for semantic filters on /projects. */
+  /** What kind of project this is, used for filters on /projects. */
   categories: readonly ProjectCategory[]
-  featured?: boolean
-  /** Shown on the homepage project strip (featured projects always are). */
+  /** Starred work, shown first with a larger card. */
+  starred?: boolean
+  /** Shown on the homepage project strip (starred projects always are). */
   showOnHome?: boolean
 }
 
@@ -58,15 +60,23 @@ export function resolveProjectImage(project: Project): ResolvedProjectImage {
     image: DEFAULT_PROJECT_IMAGE.image,
     imageWidth: DEFAULT_PROJECT_IMAGE.imageWidth,
     imageHeight: DEFAULT_PROJECT_IMAGE.imageHeight,
-    alt: project.alt ?? `${project.title} — screenshot coming soon`,
+    alt: project.alt ?? `${project.title}: screenshot coming soon`,
   }
 }
 
-/** Featured first, then other homepage picks, preserving data-file order within each group. */
+/** Starred first, then other homepage picks, preserving data-file order within each group. */
 export function getHomepageProjects(all: readonly Project[] = projects): Project[] {
-  const featured = all.filter((project) => project.featured)
-  const rest = all.filter((project) => !project.featured && project.showOnHome)
-  return [...featured, ...rest]
+  const starred = all.filter((project) => project.starred)
+  const rest = all.filter((project) => !project.starred && project.showOnHome)
+  return [...starred, ...rest]
+}
+
+export function getStarredProjects(all: readonly Project[] = projects): Project[] {
+  return all.filter((project) => project.starred)
+}
+
+export function getOtherProjects(all: readonly Project[] = projects): Project[] {
+  return all.filter((project) => !project.starred)
 }
 
 export function slugifyFilterValue(value: string): string {
@@ -78,7 +88,7 @@ export function slugifyFilterValue(value: string): string {
     .replace(/^-|-$/g, '')
 }
 
-/** Unique skills across projects, most-used first, then A–Z. */
+/** Unique skills across projects, most-used first, then A to Z. */
 export function getProjectSkills(all: readonly Project[] = projects): string[] {
   const counts = new Map<string, number>()
   for (const project of all) {
@@ -101,32 +111,17 @@ export function getUsedProjectCategories(
 
 export const projects: Project[] = [
   {
-    title: 'Static site creator',
+    title: 'Breached Down Under',
     description:
-      'A Rails app for creating and hosting static sites, with an editor in the browser for changing the files.',
-    live_url: 'https://static-site-creator.fly.dev',
-    github_repo: 'https://github.com/MaysenTG/ror-gcs-site-creator',
-    image: 'static-site-generator',
-    imageWidth: 1024,
-    imageHeight: 511,
-    alt: 'Gusto Cloud editor open on the HTML for a site called maysens-website',
-    skills: ['Ruby on Rails', 'Hotwire', 'Cloudflare R2'],
-    categories: ['Web apps'],
-    featured: true,
-  },
-  {
-    title: 'ZWO Builder',
-    description:
-      'A Zwift workout editor where you drag blocks to build intervals or describe changes in plain English, then export the workout as a .zwo file.',
-    live_url: 'https://zwo-builder.pages.dev/',
-    github_repo: 'https://github.com/MaysenTG/zwift-workout-creator',
-    image: 'zwift-workout-builder',
-    imageWidth: 1919,
-    imageHeight: 875,
-    alt: 'ZWO Builder editing a sweet spot workout, with the power profile in the centre',
-    skills: ['React', 'TypeScript', 'Cloudflare', 'OpenAI'],
-    categories: ['Fitness'],
-    featured: true,
+      'A dated list of cyber attack and data breach disclosures affecting companies in Australia and New Zealand. Each entry links sources, exposed data types, and company notices.',
+    live_url: 'https://breached.nz',
+    image: 'breached',
+    imageWidth: 1280,
+    imageHeight: 800,
+    alt: 'Breached Down Under listing recent disclosures, including Department of Home Affairs, Golf Australia, Aldi, and Officeworks',
+    skills: ['React', 'TypeScript', 'Vite', 'Cloudflare'],
+    categories: ['Data'],
+    starred: true,
   },
   {
     title: 'Who Funds NZ',
@@ -140,6 +135,20 @@ export const projects: Project[] = [
     alt: 'Who Funds NZ showing amount-by-party bars, with National, ACT, Conservative and Labour leading the filtered totals',
     skills: ['React', 'TypeScript', 'Vite', 'Recharts'],
     categories: ['Data'],
+    starred: true,
+  },
+  {
+    title: 'ZWO Builder',
+    description:
+      'A Zwift workout editor where you drag blocks to build intervals or describe changes in plain English, then export the workout as a .zwo file.',
+    live_url: 'https://zwo-builder.pages.dev/',
+    github_repo: 'https://github.com/MaysenTG/zwift-workout-creator',
+    image: 'zwift-workout-builder',
+    imageWidth: 1919,
+    imageHeight: 875,
+    alt: 'ZWO Builder editing a sweet spot workout, with the power profile in the centre',
+    skills: ['React', 'TypeScript', 'Cloudflare', 'OpenAI'],
+    categories: ['Fitness'],
     showOnHome: true,
   },
   {
@@ -198,6 +207,33 @@ export const projects: Project[] = [
     categories: ['Web apps'],
   },
   {
+    title: 'Static site creator',
+    description:
+      'A Rails app for creating and hosting static sites, with an editor in the browser for changing the files.',
+    live_url: 'https://static-site-creator.fly.dev',
+    github_repo: 'https://github.com/MaysenTG/ror-gcs-site-creator',
+    image: 'static-site-generator',
+    imageWidth: 1024,
+    imageHeight: 511,
+    alt: 'Gusto Cloud editor open on the HTML for a site called maysens-website',
+    skills: ['Ruby on Rails', 'Hotwire', 'Cloudflare R2'],
+    categories: ['Web apps'],
+  },
+  {
+    title: 'Planedle',
+    description:
+      'A daily guess-the-aircraft game where each wrong guess shows more of the photo, and you have six tries to get it.',
+    live_url: 'https://maysentg.github.io/planedle/',
+    github_repo: 'https://github.com/MaysenTG/planedle',
+    image: 'planedle',
+    imageWidth: 1024,
+    imageHeight: 552,
+    imagePosition: 'center',
+    alt: 'Planedle showing a tight crop of an aircraft tail marked N144',
+    skills: ['JavaScript', 'Vite'],
+    categories: ['Games'],
+  },
+  {
     title: 'URL shortener',
     description:
       'A Rails app that turns long URLs into short links and counts the clicks on each one.',
@@ -224,19 +260,6 @@ export const projects: Project[] = [
     categories: ['Web apps'],
   },
   {
-    title: 'This site',
-    description:
-      'My personal site, built with Astro and very little JavaScript.',
-    live_url: '',
-    github_repo: 'https://github.com/MaysenTG/personal-portfolio',
-    image: 'personal-portfolio',
-    imageWidth: 1919,
-    imageHeight: 854,
-    alt: 'This portfolio’s introduction on a star field',
-    skills: ['Astro', 'TypeScript'],
-    categories: ['Web apps'],
-  },
-  {
     title: 'Fake API',
     description:
       'A Sinatra app that creates REST endpoints for testing, with response data written by OpenAI.',
@@ -250,18 +273,16 @@ export const projects: Project[] = [
     categories: ['Dev tools'],
   },
   {
-    title: 'Planedle',
-    description:
-      'A daily guess-the-aircraft game where each wrong guess shows more of the photo, and you have six tries to get it.',
-    live_url: 'https://maysentg.github.io/planedle/',
-    github_repo: 'https://github.com/MaysenTG/planedle',
-    image: 'planedle',
-    imageWidth: 1024,
-    imageHeight: 552,
-    imagePosition: 'center',
-    alt: 'Planedle showing a tight crop of an aircraft tail marked N144',
-    skills: ['JavaScript', 'Vite'],
-    categories: ['Games'],
+    title: 'This site',
+    description: 'My personal site, built with Astro and very little JavaScript.',
+    live_url: '',
+    github_repo: 'https://github.com/MaysenTG/personal-portfolio',
+    image: 'personal-portfolio',
+    imageWidth: 1919,
+    imageHeight: 854,
+    alt: 'This portfolio’s introduction on a star field',
+    skills: ['Astro', 'TypeScript'],
+    categories: ['Web apps'],
   },
 ]
 
