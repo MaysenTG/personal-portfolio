@@ -22,7 +22,7 @@ export default defineConfig({
         name: 'Maysen Greenwood',
         short_name: 'Maysen',
         description:
-          'Software developer in New Zealand, working on Dentally at Henry Schein One with Rails and Ember. I also build side projects, including Who Funds NZ and Breached Down Under.',
+          'Software developer in New Zealand, working on Dentally at Henry Schein One with Rails and Ember. I also build side projects, including Breached Down Under and Who Funds NZ.',
         theme_color: '#16141c',
         background_color: '#f4efe8',
         display: 'standalone',

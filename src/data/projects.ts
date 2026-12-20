@@ -111,6 +111,19 @@ export function getUsedProjectCategories(
 
 export const projects: Project[] = [
   {
+    title: 'Breached Down Under',
+    description:
+      'A dated list of cyber attack and data breach disclosures affecting companies in Australia and New Zealand. Each entry links sources, exposed data types, and company notices.',
+    live_url: 'https://breached.nz',
+    image: 'breached',
+    imageWidth: 1280,
+    imageHeight: 800,
+    alt: 'Breached Down Under listing recent disclosures, including Department of Home Affairs, Golf Australia, Aldi, and Officeworks',
+    skills: ['React', 'TypeScript', 'Vite', 'Cloudflare'],
+    categories: ['Data'],
+    starred: true,
+  },
+  {
     title: 'Who Funds NZ',
     description:
       'An unofficial explorer of large donations to New Zealand political parties. Filter by party, year, amount, and donor type, then export the results as CSV.',
@@ -121,19 +134,6 @@ export const projects: Project[] = [
     imageHeight: 564,
     alt: 'Who Funds NZ showing amount-by-party bars, with National, ACT, Conservative and Labour leading the filtered totals',
     skills: ['React', 'TypeScript', 'Vite', 'Recharts'],
-    categories: ['Data'],
-    starred: true,
-  },
-  {
-    title: 'Breached Down Under',
-    description:
-      'A dated list of cyber attack and data breach disclosures affecting companies in Australia and New Zealand. Each entry links sources, exposed data types, and company notices.',
-    live_url: 'https://breached.nz',
-    image: 'breached',
-    imageWidth: 1280,
-    imageHeight: 800,
-    alt: 'Breached Down Under listing recent disclosures, including Department of Home Affairs, Golf Australia, Aldi, and Officeworks',
-    skills: ['React', 'TypeScript', 'Vite', 'Cloudflare'],
     categories: ['Data'],
     starred: true,
   },

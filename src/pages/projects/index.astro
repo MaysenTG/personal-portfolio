@@ -14,7 +14,7 @@ import { profile } from '../../data/site'
 
 const title = 'Projects: Maysen Greenwood'
 const description =
-  'Projects by Maysen Greenwood. Starred work is Who Funds NZ and Breached Down Under, followed by live tools and code on GitHub.'
+  'Projects by Maysen Greenwood. Starred work is Breached Down Under and Who Funds NZ, followed by live tools and code on GitHub.'
 const pathname = '/projects'
 const site = Astro.site ?? new URL('https://maysengreenwood.com')
 const pageUrl = new URL(pathname, site).href
@@ -91,10 +91,10 @@ const jsonLd = [
   description={description}
   pathname={pathname}
   jsonLd={jsonLd}
-  ogImagePath="/assets/images/whofunds-1200.webp"
-  ogImageAlt="Who Funds NZ showing amount-by-party bars, with National, ACT, Conservative and Labour leading the filtered totals"
+  ogImagePath="/assets/images/breached-1200.webp"
+  ogImageAlt="Breached Down Under listing recent disclosures, including Department of Home Affairs, Golf Australia, Aldi, and Officeworks"
   ogImageWidth={1200}
-  ogImageHeight={661}
+  ogImageHeight={750}
 >
   <Navbar />
   <main id="main" class="page-main">
@@ -112,7 +112,7 @@ const jsonLd = [
         <div class="section-intro">
           <h1 class="section-title" id="projects-heading">Projects</h1>
           <p class="section-lead">
-            Starred projects come first: Who Funds NZ and Breached Down Under. After those, live
+            Starred projects come first: Breached Down Under and Who Funds NZ. After those, live
             tools, then projects that are code only. Filter by kind, stack, or search.
           </p>
         </div>
