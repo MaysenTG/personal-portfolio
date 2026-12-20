@@ -4,7 +4,7 @@ export const profile = {
   github: 'https://github.com/MaysenTG',
   linkedin: 'https://www.linkedin.com/in/maysen-greenwood/',
   description:
-    'Software developer in New Zealand, working on Dentally at Henry Schein One with Rails and Ember. I also build side projects such as Who Funds NZ and ZWO Builder.',
+    'Software developer in New Zealand, working on Dentally at Henry Schein One with Rails and Ember. I also build side projects, including Who Funds NZ and Breached Down Under.',
 } as const
 
 export const skillGroups = [
